@@ -6,16 +6,16 @@ I built it to practise data engineering with Python and SQL. All the data is mad
 
 ## What it does
 
-1. Picks up any new daily CSV in `data/incoming` and skips files it has already loaded.
-2. Checks each row for a missing value, a duplicate quote ID, a driver age outside 18 to 100, a price of zero or less, or a `bought` value that isn't 0 or 1.
+1. Picks up any new daily CSV in `data/incoming' and skips files it has already loaded.
+2. Checks each row for a missing value, a duplicate quote ID, a driver age outside 18 to 100, a price of zero or less, or a bought` value that isn't 0 or 1.
 3. Puts good rows in `quotes_clean` and bad rows in `quotes_rejected`, with the reason.
-4. Logs each run in a `pipeline_runs` table.
+4. Logs each run in a `quotes_clean` table.
 5. Compares each day's average price, conversion rate, reject rate and number of quotes with the median of the previous 5 days, and flags big changes.
 6. Writes a short report to `daily_report.md`.
 
 ## Files
 
-- `make_fake_quotes.py` creates the daily quote files
+- `make_fake_quotes.py' creates the daily quote files
 - `checks.py` has the row rules
 - `step6_incremental.py` loads new files into SQLite
 - `drift.py` and `step7_drift.py` do the drift checks
